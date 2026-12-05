@@ -1,0 +1,61 @@
+"""
+Fase 5 - Evaluación Final POA
+Curso: Fundamentos de Programación (213022)
+Problema 4: Videoteca digital
+
+Cuenta los títulos que cumplen simultáneamente:
+  - Calificación >= umbral definido
+  - Año de lanzamiento >= año límite establecido
+"""
+
+# Matriz del catálogo: [Título, Año de lanzamiento, Calificación (1 a 10), Género]
+catalogo = [
+    ["Ecos del Mar", 2023, 8.5, "Drama"],
+    ["Noche Eterna", 2019, 7.2, "Terror"],
+    ["La Ruta del Sol", 2022, 9.0, "Aventura"],
+    ["Código Rojo", 2024, 6.8, "Acción"],
+    ["Risas en Familia", 2021, 7.9, "Comedia"],
+    ["Horizonte Lejano", 2018, 8.8, "Ciencia ficción"],
+    ["El Último Tren", 2025, 8.1, "Suspenso"],
+]
+
+
+def contar_titulos(matriz, umbral_calificacion, anio_limite):
+    """Cuenta los títulos con calificación >= umbral y año >= año límite."""
+    contador = 0
+    for fila in matriz:
+        anio = fila[1]
+        calificacion = fila[2]
+        if calificacion >= umbral_calificacion and anio >= anio_limite:
+            contador += 1
+    return contador
+
+
+def leer_numero(mensaje, minimo, maximo):
+    """Pide un número y lo repite hasta que sea válido."""
+    while True:
+        try:
+            valor = float(input(mensaje))
+            if minimo <= valor <= maximo:
+                return valor
+            print(f"  Ingrese un valor entre {minimo} y {maximo}.")
+        except ValueError:
+            print("  Entrada inválida. Ingrese un número.")
+
+
+def main():
+    print("=== VIDEOTECA DIGITAL ===")
+    print("\nCatálogo:")
+    for fila in catalogo:
+        print(f"  {fila[0]} | {fila[1]} | {fila[2]} | {fila[3]}")
+
+    umbral = leer_numero("\nCalificación mínima (1 a 10): ", 1, 10)
+    anio = int(leer_numero("Año límite (por ejemplo 2020): ", 1900, 2100))
+
+    total = contar_titulos(catalogo, umbral, anio)
+
+    print("\n--- RESULTADO ---")
+    print(f"Títulos con calificación >= {umbral} y año >= {anio}: {total}")
+
+
+main()
